@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: nervous-lamarr-93a01fca78-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-2-backstractelb-ff9cd9-coll-baedc98ef4e14cc78cea1429fbf7787c/ # e.g. /infallible-naveen-... nervous-lamarr-93a01fca78/
+  scaleTargetRef:
+    name: nervous-lamarr-93a01fca78-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: nervous-lamarr-93a01fca78-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
